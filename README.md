@@ -54,10 +54,17 @@ flutter run
 ```
 With Swift Package Manager, Xcode fails to resolve packages (`unable to override package 'tap_apple_pay_flutter'`) when the example's parent folder has a different name, such as the default `ApplePay-Flutter`. Apps that install the plugin from pub.dev are not affected.
 
-## Minimum requirements
-1. Dart version 3.1.3 +
-2. Flutter version 3.3.0 + (Swift Package Manager needs Flutter 3.24 + with it turned on; it is on by default from 3.44)
-3. iOS 15.0 +
+## Supported versions
+
+| | Version |
+|---|---|
+| Plugin | tap_apple_pay_flutter **1.0.34** |
+| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, **1.0.34** with CocoaPods |
+| Minimum iOS | 15.0 |
+| Flutter | 3.3.0 or later with CocoaPods. Swift Package Manager needs Flutter 3.24 or later with it turned on; it is on by default from 3.44. |
+| Dart | 3.1.3 or later |
+| Xcode | 15 or later |
+| Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator |
 
 ## SDK response format
 Through out, the interaction of your app with Tap Apple Pay SDK, we made sure you will get the same response format to ease the parsing process your end.
