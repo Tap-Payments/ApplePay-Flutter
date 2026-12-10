@@ -1,3 +1,7 @@
+### 1.0.34 - 2026-12-10
+- Added Swift Package Manager support on iOS. With Swift Package Manager enabled (the default from Flutter 3.44), the plugin uses TapApplePayKit-iOS 1.0.35. With CocoaPods it still uses TapApplePayKit-iOS 1.0.34, the last version on CocoaPods trunk, which became read-only in December 2026.
+- Raised the minimum iOS version to 15.0, matching the Tap iOS SDKs it depends on. This fixes Xcode's "Target Integrity" error when archiving with Swift Package Manager.
+
 ### 1.0.33 - 2026-10-05
 - Added `AllowedCardNetworks.JAYWAN` (UAE domestic card scheme). Requires iOS 18.4 or later; ignored on older versions.
 - Updated iOS version to 1.0.34.
