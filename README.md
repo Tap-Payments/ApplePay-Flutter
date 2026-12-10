@@ -32,8 +32,11 @@ If you are upgrading and Xcode reports `The package product '...' requires minim
 
 ### CocoaPods (Flutter before 3.44, or Swift Package Manager turned off)
 
-Set the platform in `ios/Podfile`:
+CocoaPods trunk became read-only in December 2026, so new TapApplePayKit-iOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). At the top of `ios/Podfile`, add it together with trunk (naming any source turns off the default one), and set the platform:
 ```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '15.0'
 ```
 Then run:
@@ -42,7 +45,7 @@ cd ios
 pod install --repo-update
 ```
 
-CocoaPods installs TapApplePayKit-iOS 1.0.34, because CocoaPods trunk became read-only in December 2026 and accepts no newer versions. Use Swift Package Manager to get the latest native SDK.
+With these lines CocoaPods installs TapApplePayKit-iOS 1.0.35, as Swift Package Manager does. Without them it installs 1.0.34, the last version on trunk.
 
 ### Running the example app
 
@@ -59,7 +62,7 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | | Version |
 |---|---|
 | Plugin | tap_apple_pay_flutter **1.0.34** |
-| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, **1.0.34** with CocoaPods |
+| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, or with CocoaPods and [Tap's spec repo](#cocoapods-flutter-before-344-or-swift-package-manager-turned-off). **1.0.34** with CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
 | Flutter | 3.3.0 or later with CocoaPods. Swift Package Manager needs Flutter 3.24 or later with it turned on; it is on by default from 3.44. |
 | Dart | 3.1.3 or later |

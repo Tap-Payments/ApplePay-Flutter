@@ -15,9 +15,11 @@ Accept apple pay payments in Flutter.
   s.source           = { :path => '.' }
   s.source_files = 'tap_apple_pay_flutter/Sources/tap_apple_pay_flutter/**/*.swift'
   s.dependency 'Flutter'
-  # CocoaPods trunk became read-only in December 2026, so 1.0.34 is the last TapApplePayKit-iOS
-  # pod. Swift Package Manager builds use tap_apple_pay_flutter/Package.swift and get newer versions.
-  s.dependency 'TapApplePayKit-iOS', '1.0.34'
+  # CocoaPods trunk became read-only in December 2026 and stops at TapApplePayKit-iOS 1.0.34. 1.0.35
+  # is published to Tap's spec repo (https://github.com/Tap-Payments/PodSpecs): apps whose Podfile
+  # lists that source get 1.0.35, the others keep 1.0.34. Swift Package Manager builds use
+  # tap_apple_pay_flutter/Package.swift.
+  s.dependency 'TapApplePayKit-iOS', '>= 1.0.34', '<= 1.0.35'
   s.platform = :ios, '15.0'
 
   # Flutter.framework does not contain a i386 slice.
