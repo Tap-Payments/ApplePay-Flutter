@@ -64,8 +64,8 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | Plugin | tap_apple_pay_flutter **1.0.34** |
 | Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, or with CocoaPods and [Tap's spec repo](#cocoapods-flutter-before-344-or-swift-package-manager-turned-off). **1.0.34** with CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
-| Flutter | 3.13.6 or later with CocoaPods (the plugin needs Dart 3.1.3, which first shipped with Flutter 3.13.6). Swift Package Manager needs Flutter 3.24 or later with it turned on; it is on by default from 3.44. |
-| Dart | 3.1.3 or later |
+| Flutter | 3.35.5 or later with CocoaPods; 3.47.4 or later with Swift Package Manager (tested). Under Xcode 27, Flutter 3.32.5 can't build any iOS app, and 3.35.5 can't with Swift Package Manager on, with or without plugins. Swift Package Manager is on by default from 3.44. |
+| Dart | 3.9.2 or later (comes with Flutter 3.35.5) |
 | Xcode | 15 or later |
 | Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator |
 

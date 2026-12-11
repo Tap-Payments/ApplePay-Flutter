@@ -1,4 +1,5 @@
 ### 1.0.34 - 2026-12-10
+- Requires Flutter 3.35.5 or later: under Xcode 27, older Flutter versions can't build an iOS app, with or without this plugin. With Swift Package Manager, use Flutter 3.47.4 or later (3.35.5 fails with it on).
 - Added Swift Package Manager support on iOS. With Swift Package Manager enabled (the default from Flutter 3.44), the plugin uses TapApplePayKit-iOS 1.0.35. With CocoaPods it uses TapApplePayKit-iOS 1.0.35 when the app's `ios/Podfile` lists Tap's spec repo (https://github.com/Tap-Payments/PodSpecs), and 1.0.34, the last version on CocoaPods trunk, otherwise. CocoaPods trunk became read-only in December 2026.
 - Raised the minimum iOS version to 15.0, matching the Tap iOS SDKs it depends on. This fixes Xcode's "Target Integrity" error when archiving with Swift Package Manager.
 
