@@ -32,8 +32,11 @@ If you are upgrading and Xcode reports `The package product '...' requires minim
 
 ### CocoaPods (Flutter before 3.44, or Swift Package Manager turned off)
 
-Set the platform in `ios/Podfile`:
+CocoaPods trunk became read-only in December 2026, so new TapApplePayKit-iOS versions are published to Tap's own spec repo, [Tap-Payments/PodSpecs](https://github.com/Tap-Payments/PodSpecs). At the top of `ios/Podfile`, add it together with trunk (naming any source turns off the default one), and set the platform:
 ```ruby
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 platform :ios, '15.0'
 ```
 Then run:
@@ -42,7 +45,27 @@ cd ios
 pod install --repo-update
 ```
 
-CocoaPods installs TapApplePayKit-iOS 1.0.34, because CocoaPods trunk became read-only in December 2026 and accepts no newer versions. Use Swift Package Manager to get the latest native SDK.
+With these lines CocoaPods installs TapApplePayKit-iOS 1.0.35, as Swift Package Manager does. Without them it installs 1.0.34, the last version on trunk.
+
+### Xcode 27 with Flutter before 3.44
+
+With Xcode 27, Flutter before 3.44 (tested: 3.35.5, 3.38.10 and 3.41.9) stops simulator builds in
+its own `debug_unpack_ios` step, even in an app without plugins:
+
+```
+Binary .../Flutter.framework/Flutter does not contain architectures "arm64 x86_64".
+```
+
+Build the simulator for arm64 only. Add this line to both `ios/Flutter/Debug.xcconfig` and
+`ios/Flutter/Release.xcconfig`:
+
+```
+ARCHS[sdk=iphonesimulator*] = arm64
+```
+
+It changes simulator builds only. `EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64` is not enough with
+Swift Package Manager, where Flutter runs this step before Xcode applies it. Flutter 3.44 and later
+don't need the line.
 
 ### Running the example app
 
@@ -59,12 +82,12 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | | Version |
 |---|---|
 | Plugin | tap_apple_pay_flutter **1.0.34** |
-| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, **1.0.34** with CocoaPods |
+| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, or with CocoaPods and [Tap's spec repo](#cocoapods-flutter-before-344-or-swift-package-manager-turned-off). **1.0.34** with CocoaPods trunk only. |
 | Minimum iOS | 15.0 |
-| Flutter | 3.3.0 or later with CocoaPods. Swift Package Manager needs Flutter 3.24 or later with it turned on; it is on by default from 3.44. |
-| Dart | 3.1.3 or later |
+| Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. |
+| Dart | 3.9.2 or later (comes with Flutter 3.35.5) |
 | Xcode | 15 or later |
-| Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator |
+| Tested with | Flutter 3.35.5, 3.38.10, 3.41.9, 3.44.9, 3.47.4 and 3.50.3, each with Swift Package Manager and with CocoaPods, on Xcode 27.1 (simulator builds); run on the iOS 27.0 simulator with Flutter 3.47.4 |
 
 ## SDK response format
 Through out, the interaction of your app with Tap Apple Pay SDK, we made sure you will get the same response format to ease the parsing process your end.
