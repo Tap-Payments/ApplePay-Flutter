@@ -5,12 +5,24 @@ A flutter sdk provided by [Tap Payments](https://tap.company), to accept Apple P
 
 [![Pub](https://camo.githubusercontent.com/8cd9770d1a75643cbdc23e2e6f60a3474264f029ee1e7cf6445278aea0e500e8/68747470733a2f2f696d672e736869656c64732e696f2f7075622f762f666c75747465725f7374616767657265645f677269645f766965772e737667)](https://pub.dartlang.org/packages/tap_apple_pay_flutter)
 
+- [Getting started](#getting-started)
+- [iOS setup](#ios-setup)
+  - [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344)
+- [Supported versions](#supported-versions)
+- [SDK response format](#sdk-response-format)
+- [Pre rendering setup](#pre-rendering-setup)
+- [Adding the Apple Pay widget](#adding-the-apple-pay-widget)
+- [Generating Apple Pay token](#generating-apple-pay-token)
+- [Generating Tap Apple Pay token](#generating-tap-apple-pay-token)
+- [Xcode needed setup](#xcode-needed-setup)
+- [Integration needed steps:](#integration-needed-steps)
+
 ## Getting started
 
 In the  `pubspec.yaml`  of your flutter project, add the following dependency:
 
+```yaml
 dependencies:
-```dart
   tap_apple_pay_flutter: 1.0.34
 ```
 In your library add the following import:
@@ -87,7 +99,6 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. |
 | Dart | 3.9.2 or later (comes with Flutter 3.35.5) |
 | Xcode | 15 or later |
-| Tested with | Flutter 3.35.5, 3.38.10, 3.41.9, 3.44.9, 3.47.4 and 3.50.3, each with Swift Package Manager and with CocoaPods, on Xcode 27.1 (simulator builds); run on the iOS 27.0 simulator with Flutter 3.47.4 |
 
 ## SDK response format
 Through out, the interaction of your app with Tap Apple Pay SDK, we made sure you will get the same response format to ease the parsing process your end.
