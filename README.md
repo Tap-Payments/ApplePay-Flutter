@@ -11,24 +11,60 @@ In the  `pubspec.yaml`  of your flutter project, add the following dependency:
 
 dependencies:
 ```dart
-  tap_apple_pay_flutter: 1.0.33
+  tap_apple_pay_flutter: 1.0.34
 ```
 In your library add the following import:
 ```dart
 import 'package:tap_apple_pay_flutter/models/models.dart';
 ```
 
-Then execute this in flutter terminal:
+## iOS setup
+
+Set your app's iOS deployment target to **15.0** or later: in Xcode, select the `Runner` target → General → Minimum Deployments.
+
+The plugin supports both Swift Package Manager and CocoaPods. Flutter picks one automatically.
+
+### Swift Package Manager (default from Flutter 3.44)
+
+No extra steps: `flutter run` / `flutter build ios` resolves the native SDK (TapApplePayKit-iOS 1.0.35) through Swift Package Manager.
+
+If you are upgrading and Xcode reports `The package product '...' requires minimum platform version 15.0 for the iOS platform`, refresh the resolved package versions: in Xcode open `ios/Runner.xcworkspace` and choose File → Packages → Update to Latest Package Versions.
+
+### CocoaPods (Flutter before 3.44, or Swift Package Manager turned off)
+
+Set the platform in `ios/Podfile`:
+```ruby
+platform :ios, '15.0'
+```
+Then run:
 ```
 cd ios
-pod install
-pod update
+pod install --repo-update
 ```
 
-## Minimum requirements
-1. Dart version 3.0.0 +
-2. Flutter version 3.0.0 +
-3. iOS 13.0 +
+CocoaPods installs TapApplePayKit-iOS 1.0.34, because CocoaPods trunk became read-only in December 2026 and accepts no newer versions. Use Swift Package Manager to get the latest native SDK.
+
+### Running the example app
+
+Clone the repository into a folder named after the plugin, then run the example:
+```
+git clone https://github.com/Tap-Payments/ApplePay-Flutter.git tap_apple_pay_flutter
+cd tap_apple_pay_flutter/example
+flutter run
+```
+With Swift Package Manager, Xcode fails to resolve packages (`unable to override package 'tap_apple_pay_flutter'`) when the example's parent folder has a different name, such as the default `ApplePay-Flutter`. Apps that install the plugin from pub.dev are not affected.
+
+## Supported versions
+
+| | Version |
+|---|---|
+| Plugin | tap_apple_pay_flutter **1.0.34** |
+| Native iOS SDK | TapApplePayKit-iOS **1.0.35** with Swift Package Manager, **1.0.34** with CocoaPods |
+| Minimum iOS | 15.0 |
+| Flutter | 3.3.0 or later with CocoaPods. Swift Package Manager needs Flutter 3.24 or later with it turned on; it is on by default from 3.44. |
+| Dart | 3.1.3 or later |
+| Xcode | 15 or later |
+| Tested with | Flutter 3.47.4 with Swift Package Manager and with CocoaPods, Xcode 27.1, iOS 27.0 simulator |
 
 ## SDK response format
 Through out, the interaction of your app with Tap Apple Pay SDK, we made sure you will get the same response format to ease the parsing process your end.
