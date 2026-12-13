@@ -1,3 +1,7 @@
+# With CocoaPods, TapApplePayKit-iOS 1.0.35 comes from Tap's spec repo (CocoaPods trunk is read-only).
+source 'https://github.com/Tap-Payments/PodSpecs.git'
+source 'https://cdn.cocoapods.org/'
+
 # Uncomment this line to define a global platform for your project
 platform :ios, '15.0'
 
