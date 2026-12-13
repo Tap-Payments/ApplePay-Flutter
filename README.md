@@ -25,10 +25,13 @@ In the  `pubspec.yaml`  of your flutter project, add the following dependency:
 dependencies:
   tap_apple_pay_flutter: 1.0.34
 ```
-In your library add the following import:
+In your library add the following imports:
 ```dart
+import 'package:tap_apple_pay_flutter/tap_apple_pay_flutter.dart';
 import 'package:tap_apple_pay_flutter/models/models.dart';
 ```
+
+The plugin works on iOS only. On Android, `buildApplePayButton` returns an empty widget, and `setupApplePay`, `getApplePayToken` and `getTapToken` throw an exception.
 
 ## iOS setup
 
@@ -84,19 +87,23 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | Xcode | 15 or later |
 
 ## SDK response format
-Through out, the interaction of your app with Tap Apple Pay SDK, we made sure you will get the same response format to ease the parsing process your end.
-The format will always be as follows:
 
- 1. Success case:
-	 2. `{'success':true,'data':''}`
-		 3. So when success is true, this means the process is completed successfully.
-		 4. data is an optional object, will pass back any data expected as a result of the performed action.
- 2. Error case:
-	 3. `{'success':false,'error':''}`
-		 4. So when success is false, this means the process failed.
-		 5. error is a string that will identify which error did occur.
+`setupApplePay`, `getApplePayToken` and `getTapToken` all return a map:
 
-  
+| Result | Map |
+|---|---|
+| Success | `{'success': true, 'data': ...}` |
+| Error | `{'success': false, 'error': '<what went wrong>'}` |
+| The payer closed the Apple Pay sheet (`getApplePayToken` and `getTapToken`) | `{'success': false, 'cancelled': true}` |
+
+`data` depends on the call:
+
+| Call | `data` |
+|---|---|
+| `setupApplePay` | `""` |
+| `getApplePayToken` | The Apple Pay payment token, as a string |
+| `getTapToken` | A map: `token` (the Tap token id), `token_currency`, `card_first_six`, `card_last_four`, `card_exp_month`, `card_exp_year`, `card_object`, `issuer_bank`, `issuer_country`, `issuer_id`, `sdk_result` (`"SUCCESS"`) and `trx_mode` (`"TOKENIZE"`) |
+
 ## Pre rendering setup 
 
 A setup is needed to be done, before rendering the Apple Pay widget. These configurations, will define to the Apple Pay widget the data required for tokenization & styling afterwards. Following is a code snippet example, of how to setup Apple Pay widget.
@@ -115,6 +122,7 @@ Future<void> setupApplePay(
       sandboxKey: sandboxKey,
       productionKey: productionKey,
       sdkMode: sdkMode,
+      merchantId: "", // Required. Your Tap merchant ID, or "" (or null) if you don't have one.
       applePayButtonRadius: 50, // Optional. Corner radius of the Apple Pay button. Defaults to 0 (square corners).
     );
     try {
@@ -124,7 +132,7 @@ Future<void> setupApplePay(
       if(result["success"]) {
 	      debugPrint("Apple pay plugin is configured properly.");
       }else{
-	      debugPrint("Apple pay plugin configuration failed : $result["error"]");      
+	      debugPrint("Apple pay plugin configuration failed: ${result['error']}");      
       }
     } catch (ex) {
       debugPrint("Error >>>>>>> $ex");
@@ -148,7 +156,7 @@ setupApplePay(
 | `sandboxKey` | `String` | Yes | — | Testing key provided by Tap upon registering your bundle ID |
 | `productionKey` | `String` | Yes | — | Production key provided by Tap upon registering your bundle ID |
 | `sdkMode` | `SdkMode` | Yes | — | `SdkMode.sandbox` or `SdkMode.production` |
-| `merchantId` | `String?` | No | `""` | Your Apple Pay merchant identifier |
+| `merchantId` | `String?` | Yes, may be `null` | — | Your Tap merchant ID, from Tap's integration team. Pass `""` or `null` if you don't have one; `null` is sent as `""`. This is not the Apple Pay merchant identifier, which goes in `ApplePayConfig.applePayMerchantId`. |
 | `applePayButtonRadius` | `int` | No | `0` | Corner radius of the Apple Pay button in points. Use `0` for square corners, or any positive value (e.g. `50`) for rounded corners |
 
 ## Adding the Apple Pay widget
@@ -158,12 +166,22 @@ Within your widget hierarchy, you can add our Apple Pay widget as normally as yo
 TapApplePayFlutter.buildApplePayButton( // The button widget
   applePayButtonType: ApplePayButtonType.appleLogoOnly, // Defines the type of apple pay button. it is one of the provided values by [Apple](https://developer.apple.com/documentation/apple_pay_on_the_web/applepaybuttontype)
   applePayButtonStyle: ApplePayButtonStyle.black,
-  onPress: () { // This will be fired once the widget is clicked Optional.
+  onPress: () { // Called when the payer taps the button. Required; pass null for no action.
     getApplePayToken(); // A sample code below to show how to generate a raw apple pay token
     getTapTokenToken(); // A sample code below to show how to generate a Tap token that can be used to charge the customer through Tap apis.
   },
 )
 ```
+
+### `buildApplePayButton` parameters
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `applePayButtonType` | `ApplePayButtonType` | Yes | The button's label: `appleLogoOnly`, `buyWithApplePay`, `payWithApplePay`, `checkoutWithApplePay`, `bookWithApplePay`, `donateWithApplePay`, `subscribeWithApplePay` or `setupApplePay`. |
+| `applePayButtonStyle` | `ApplePayButtonStyle` | Yes | `black`, `white`, `whiteoutline` or `auto`. |
+| `onPress` | `Function()?` | Yes, may be `null` | Called when the payer taps the button. |
+
+The button is 45 points high. It takes its corner radius from `applePayButtonRadius`, so call `setupApplePayConfiguration` before you build it.
 
 
 ## Generating Apple Pay token
@@ -205,6 +223,18 @@ Future<void> getApplePayToken() async {
 ```
 
 
+
+### `ApplePayConfig` parameters
+
+`getApplePayToken` and `getTapToken` both take a `config:` of this type.
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `transactionCurrency` | `TapCurrencyCode` | Yes | The ISO 4217 currency, for example `TapCurrencyCode.SAR`. |
+| `amount` | `double` | Yes | The total amount. |
+| `applePayMerchantId` | `String` | Yes | Your Apple Pay merchant identifier, the one selected in your app's Apple Pay capability (see [Xcode needed setup](#xcode-needed-setup)). |
+| `allowedCardNetworks` | `List<AllowedCardNetworks>` | Yes | The card networks the payer can use: `AMEX`, `CARTESBANCAIRES`, `DISCOVER`, `EFTPOS`, `ELECTRON`, `IDCREDIT`, `INTERAC`, `JCB`, `MADA`, `MAESTRO`, `MASTERCARD`, `PRIVATELABEL`, `QUICPAY`, `SUICA`, `VISA`, `VPAY`, and `JAYWAN` (iOS 18.4 or later; ignored on older versions). |
+| `merchantCapabilities` | `List<MerchantCapabilities>` | Yes | `ThreeDS`, `Credit` and `Debit`. |
 
 ## Generating Tap Apple Pay token
 
