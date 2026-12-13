@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'tap_apple_pay_flutter'
-  s.version          = '1.0.0'
+  s.version          = '1.0.34'
   s.summary          = 'Accept apple pay payments in Flutter.'
   s.description      = <<-DESC
 Accept apple pay payments in Flutter.
