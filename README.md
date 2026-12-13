@@ -7,7 +7,7 @@ A flutter sdk provided by [Tap Payments](https://tap.company), to accept Apple P
 
 - [Getting started](#getting-started)
 - [iOS setup](#ios-setup)
-  - [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344)
+  - [Xcode 27 with Flutter before 3.44](XCODE_27.md)
 - [Supported versions](#supported-versions)
 - [SDK response format](#sdk-response-format)
 - [Pre rendering setup](#pre-rendering-setup)
@@ -59,25 +59,8 @@ pod install --repo-update
 
 With these lines CocoaPods installs TapApplePayKit-iOS 1.0.35, as Swift Package Manager does. Without them it installs 1.0.34, the last version on trunk.
 
-### Xcode 27 with Flutter before 3.44
-
-With Xcode 27, Flutter before 3.44 (tested: 3.35.5, 3.38.10 and 3.41.9) stops simulator builds in
-its own `debug_unpack_ios` step, even in an app without plugins:
-
-```
-Binary .../Flutter.framework/Flutter does not contain architectures "arm64 x86_64".
-```
-
-Build the simulator for arm64 only. Add this line to both `ios/Flutter/Debug.xcconfig` and
-`ios/Flutter/Release.xcconfig`:
-
-```
-ARCHS[sdk=iphonesimulator*] = arm64
-```
-
-It changes simulator builds only. `EXCLUDED_ARCHS[sdk=iphonesimulator*] = x86_64` is not enough with
-Swift Package Manager, where Flutter runs this step before Xcode applies it. Flutter 3.44 and later
-don't need the line.
+> [!NOTE]
+> With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](XCODE_27.md).
 
 ### Running the example app
 
@@ -96,7 +79,7 @@ With Swift Package Manager, Xcode fails to resolve packages (`unable to override
 | Plugin | tap_apple_pay_flutter **1.0.34** |
 | Native iOS SDK | TapApplePayKit-iOS **1.0.35**, with Swift Package Manager or with CocoaPods from Tap's spec repo (see [CocoaPods](#cocoapods-flutter-before-344-or-swift-package-manager-turned-off)). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.34**. |
 | Minimum iOS | 15.0 |
-| Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](#xcode-27-with-flutter-before-344). Swift Package Manager is on by default from 3.44. |
+| Flutter | 3.35.5 or later, with Swift Package Manager or CocoaPods. With Xcode 27, Flutter before 3.44 needs one setting for simulator builds: see [Xcode 27 with Flutter before 3.44](XCODE_27.md). Swift Package Manager is on by default from 3.44. |
 | Dart | 3.9.2 or later (comes with Flutter 3.35.5) |
 | Xcode | 15 or later |
 
